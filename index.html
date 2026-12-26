@@ -165,6 +165,10 @@
     .doc h2 { margin-top:2rem; } .doc h3 { margin:1.25rem 0 .5rem; color:var(--brass); }
     .doc p, .doc ul { margin-bottom:.75rem; } .doc ul { margin-left:1.25rem; }
     .doc blockquote { border-left:4px solid var(--accent); padding-left:.9rem; margin-bottom:.9rem; color:var(--muted); }
+
+    form label { display:block; margin-bottom:.8rem; font-size:.9rem; }
+    form input:not([type=hidden]), form textarea { display:block; width:100%; margin-top:.25rem; padding:.55rem; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; font:inherit; }
+    form button { background:var(--accent); color:#04121c; border:0; border-radius:6px; padding:.55rem 1.4rem; font-weight:600; cursor:pointer; margin-bottom:.6rem; }
 </style>
 </head>
 <body>
@@ -200,7 +204,32 @@
         </ul>
       </div>
     </section>
-<footer>Simon Barrett &bull; Auckland, New Zealand</footer>
+<section id="contact">
+<h2>Message me</h2>
+<div class="card">
+<p id="sent" hidden><strong>Thanks, your message is on its way.</strong></p>
+<form id="msg" action="https://formsubmit.co/simon.barrett01@gmail.com" method="POST">
+<input type="hidden" name="_subject" id="subj" value="[Portfolio] New message" />
+<input type="hidden" name="_template" value="table" />
+<input type="hidden" name="_next" value="https://sbarrett-nz.github.io/index.html?sent=1#contact" />
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+<label>Your name *<input name="name" required maxlength="80" autocomplete="name" /></label>
+<label>Your email *<input type="email" name="email" required maxlength="120" autocomplete="email" /></label>
+<label>Your phone (optional)<input type="tel" name="phone" maxlength="30" autocomplete="tel" /></label>
+<label>Subject *<input name="subject" id="topic" required maxlength="80" /></label>
+<label>Message * <span id="left">160</span> characters left<textarea name="message" id="body" required maxlength="160" rows="4"></textarea></label>
+<button type="submit">Send</button>
+<p class="video-caption">Your details are delivered to me by email through FormSubmit and used only to reply.</p>
+</form>
 </div>
+</section>
+<footer>Simon Barrett &bull; Auckland, New Zealand<br>Date created 26/12/26 &bull; <img src="https://hits.sh/sbarrett-nz.github.io.svg?label=page%20views" alt="page view counter" style="vertical-align:middle" /></footer>
+</div>
+<script>
+const b=document.getElementById("body");
+b.addEventListener("input",()=>document.getElementById("left").textContent=160-b.value.length);
+document.getElementById("msg").addEventListener("submit",()=>document.getElementById("subj").value="[Portfolio] "+document.getElementById("topic").value);
+if(location.search.includes("sent=1"))document.getElementById("sent").hidden=false;
+</script>
 </body>
 </html>
