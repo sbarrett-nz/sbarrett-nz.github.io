@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simon Barrett | IT Support &amp; Local AI Automation Portfolio</title>
-  <style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simon Barrett | IT Support &amp; Local AI Automation Portfolio</title>
+<style>
     :root {
       --bg: #0d1117;
       --surface: #161b22;
@@ -149,11 +149,28 @@
       font-size: 0.85rem;
       text-align: center;
     }
-  </style>
+  
+    a { color: var(--accent); }
+    nav { display:flex; gap:1.25rem; align-items:center; margin-bottom:1.5rem; font-size:.95rem; }
+    nav a { text-decoration:none; }
+    nav details { position:relative; }
+    nav summary { cursor:pointer; color:var(--accent); list-style:none; }
+    nav summary::-webkit-details-marker { display:none; }
+    nav details ul { position:absolute; top:1.9rem; left:0; z-index:5; list-style:none; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:.5rem .9rem; white-space:nowrap; }
+    .featured { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; align-items:center; }
+    .featured img, .shot { width:100%; display:block; border-radius:8px; border:1px solid var(--border); }
+    @media (max-width:700px) { .featured { grid-template-columns:1fr; } }
+    .doc table { border-collapse:collapse; width:100%; margin:.75rem 0; font-size:.88rem; display:block; overflow-x:auto; }
+    .doc td, .doc th { border:1px solid var(--border); padding:.35rem .55rem; text-align:left; vertical-align:top; }
+    .doc h2 { margin-top:2rem; } .doc h3 { margin:1.25rem 0 .5rem; color:var(--brass); }
+    .doc p, .doc ul { margin-bottom:.75rem; } .doc ul { margin-left:1.25rem; }
+    .doc blockquote { border-left:4px solid var(--accent); padding-left:.9rem; margin-bottom:.9rem; color:var(--muted); }
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
+<div class="container">
+<nav><a href="index.html">Home</a><details><summary>Projects &#9662;</summary><ul><li><a href="strangebot.html">StrangeBot</a></li></ul></details></nav>
+<header>
       <span class="badge">Auckland, NZ &bull; NZ Citizen</span>
       <h1>Simon Barrett</h1>
       <p class="subtitle">IT Support Specialist &bull; Endpoint &amp; Infrastructure Systems &bull; Local AI &amp; Python Automation</p>
@@ -161,44 +178,18 @@
         <span><strong>Email:</strong> <a href="mailto:simon.barrett01@gmail.com">simon.barrett01@gmail.com</a></span>
       </div>
     </header>
-
-    <section>
-      <h2>Featured Build: StrangeBot — Local Multi-Agent AI Orchestrator</h2>
-      <div class="card">
-        <p>
-          <strong>StrangeBot</strong> is a custom Python-backed local web server (<code>127.0.0.1</code>) and real-time hardware telemetry dashboard built to run 9B-parameter local LLMs on Apple Silicon (M1) with the models running locally and optional web search. Designed around strict process isolation, deterministic guardrails, and live system visibility.
-        </p>
-        <p class="video-caption">
-          Runs locally on macOS: real-time CPU and memory gauges, read-only sub-agents, on-device text recognition for images and PDFs, and an emergency stop.
-        </p>
-
-        <div class="tags">
-          <span class="tag">Python 3</span>
-          <span class="tag">Local HTTP / Web UI</span>
-          <span class="tag">LM Studio (9B Local LLM)</span>
-          <span class="tag">macOS / Unix Sandboxing</span>
-          <span class="tag">Subprocess Timeout Guards</span>
-          <span class="tag">Prompt Engineering &amp; Guardrails</span>
-        </div>
-      </div>
-
-      <div class="grid">
-        <div class="feature">
-          <h3>Telemetry-Driven Interface</h3>
-          <p>Maps live CPU load, memory pressure, model activity, and background agent jobs onto visual hardware gauges and status indicators for instant system diagnostics.</p>
-        </div>
-        <div class="feature">
-          <h3>Sandboxed Sub-Agent Execution</h3>
-          <p>Runs delegated agent tasks as a separate non-admin macOS user with read-only file access and an emergency stop. Code the chat model wants to run needs explicit approval first.</p>
-        </div>
-        <div class="feature">
-          <h3>Hallucination &amp; Hang Prevention</h3>
-          <p>Gives agents strict reporting rules, refuses tasks they have no tools for, fails reports that name files which do not exist, and puts time limits on jobs.</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
+<section>
+<h2>Featured Project</h2>
+<div class="card featured">
+<div>
+<h3>StrangeBot</h3>
+<p>A private AI workshop running on my own Mac: local models, sandboxed agents and a steampunk control room. Vibe coded with several AIs.</p>
+<p><a href="strangebot.html">See the project &rarr;</a></p>
+</div>
+<a href="strangebot.html"><img src="strangebot.png" alt="StrangeBot chat screen with agent panel and steam gauges" /></a>
+</div>
+</section>
+<section>
       <h2>Core IT &amp; Infrastructure Capabilities</h2>
       <div class="card">
         <ul class="highlights">
@@ -209,10 +200,7 @@
         </ul>
       </div>
     </section>
-
-    <footer>
-      Simon Barrett &bull; Auckland, New Zealand
-    </footer>
-  </div>
+<footer>Simon Barrett &bull; Auckland, New Zealand</footer>
+</div>
 </body>
 </html>

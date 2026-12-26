@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StrangeBot | Simon Barrett</title>
+<style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --brass: #d97706;
+      --green: #2ea043;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .contact-bar a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact-bar a:hover { text-decoration: underline; }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+    video {
+      width: 100%;
+      display: block;
+      max-height: 520px;
+    }
+    .video-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+    }
+    .feature h3 {
+      font-size: 1rem;
+      color: var(--brass);
+      margin-bottom: 0.4rem;
+    }
+    .feature p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .tag {
+      background: #21262d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    ul.highlights {
+      margin-left: 1.25rem;
+      color: var(--text);
+    }
+    ul.highlights li {
+      margin-bottom: 0.55rem;
+      font-size: 0.95rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  
+    a { color: var(--accent); }
+    nav { display:flex; gap:1.25rem; align-items:center; margin-bottom:1.5rem; font-size:.95rem; }
+    nav a { text-decoration:none; }
+    nav details { position:relative; }
+    nav summary { cursor:pointer; color:var(--accent); list-style:none; }
+    nav summary::-webkit-details-marker { display:none; }
+    nav details ul { position:absolute; top:1.9rem; left:0; z-index:5; list-style:none; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:.5rem .9rem; white-space:nowrap; }
+    .featured { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; align-items:center; }
+    .featured img, .shot { width:100%; display:block; border-radius:8px; border:1px solid var(--border); }
+    @media (max-width:700px) { .featured { grid-template-columns:1fr; } }
+    .doc table { border-collapse:collapse; width:100%; margin:.75rem 0; font-size:.88rem; display:block; overflow-x:auto; }
+    .doc td, .doc th { border:1px solid var(--border); padding:.35rem .55rem; text-align:left; vertical-align:top; }
+    .doc h2 { margin-top:2rem; } .doc h3 { margin:1.25rem 0 .5rem; color:var(--brass); }
+    .doc p, .doc ul { margin-bottom:.75rem; } .doc ul { margin-left:1.25rem; }
+    .doc blockquote { border-left:4px solid var(--accent); padding-left:.9rem; margin-bottom:.9rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+<nav><a href="index.html">Home</a><details><summary>Projects &#9662;</summary><ul><li><a href="strangebot.html">StrangeBot</a></li></ul></details></nav>
+<section>
+<h2>StrangeBot: Local Multi-Agent AI Orchestrator</h2>
+      <div class="card">
+        <p>
+          <strong>StrangeBot</strong> is a custom Python-backed local web server (<code>127.0.0.1</code>) and real-time hardware telemetry dashboard built to run 9B-parameter local LLMs on Apple Silicon (M1) with the models running locally and optional web search. Designed around strict process isolation, deterministic guardrails, and live system visibility.
+        </p>
+        <p class="video-caption">
+          Runs locally on macOS: real-time CPU and memory gauges, read-only sub-agents, on-device text recognition for images and PDFs, and an emergency stop.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Python 3</span>
+          <span class="tag">Local HTTP / Web UI</span>
+          <span class="tag">LM Studio (9B Local LLM)</span>
+          <span class="tag">macOS / Unix Sandboxing</span>
+          <span class="tag">Subprocess Timeout Guards</span>
+          <span class="tag">Prompt Engineering &amp; Guardrails</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="feature">
+          <h3>Telemetry-Driven Interface</h3>
+          <p>Maps live CPU load, memory pressure, model activity, and background agent jobs onto visual hardware gauges and status indicators for instant system diagnostics.</p>
+        </div>
+        <div class="feature">
+          <h3>Sandboxed Sub-Agent Execution</h3>
+          <p>Runs delegated agent tasks as a separate non-admin macOS user with read-only file access and an emergency stop. Code the chat model wants to run needs explicit approval first.</p>
+        </div>
+        <div class="feature">
+          <h3>Hallucination &amp; Hang Prevention</h3>
+          <p>Gives agents strict reporting rules, refuses tasks they have no tools for, fails reports that name files which do not exist, and puts time limits on jobs.</p>
+        </div>
+      </div>
+    
+</section>
+<section id="demo" hidden>
+<h2>Demo</h2>
+<video id="v" controls preload="metadata" style="width:100%" src="demo.mp4"></video>
+</section>
+<section>
+<h2>Screenshot</h2>
+<img class="shot" src="strangebot.png" alt="StrangeBot screen from an early test, 22 December 2026" />
+<p class="video-caption">An early test, 22 December 2026: the model admitting it has to guess, with an agent access report.</p>
+</section>
+<section>
+<h2>Build documentation</h2>
+<p>How it was built, including what went wrong. <a href="strangebot-docs.html">Read it online</a> or <a href="strangebot-design.docx" download>download the Word document</a>.</p>
+</section>
+<script>document.getElementById("v").addEventListener("loadedmetadata",()=>document.getElementById("demo").hidden=false)</script>
+<footer>Simon Barrett &bull; Auckland, New Zealand</footer>
+</div>
+</body>
+</html>
