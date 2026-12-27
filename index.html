@@ -173,6 +173,7 @@
 </head>
 <body>
 <div class="container">
+<div id="merry"></div>
 <nav><a href="index.html">Home</a><details><summary>Projects &#9662;</summary><ul><li><a href="strangebot.html">StrangeBot</a></li></ul></details></nav>
 <header>
       <span class="badge">Auckland, NZ &bull; NZ Citizen</span>
@@ -223,13 +224,83 @@
 </form>
 </div>
 </section>
-<footer>Simon Barrett &bull; Auckland, New Zealand<br>Date created 26/12/26 &bull; <img src="https://hits.sh/sbarrett-nz.github.io.svg?label=page%20views" alt="page view counter" style="vertical-align:middle" /></footer>
+<footer>Simon Barrett &bull; Auckland, New Zealand<br>Date created 26/12/26 &bull; <img src="https://hits.sh/sbarrett-nz.github.io.svg?label=page%20views" alt="page view counter" onerror="this.style.display='none'" style="vertical-align:middle" /></footer>
 </div>
 <script>
 const b=document.getElementById("body");
 b.addEventListener("input",()=>document.getElementById("left").textContent=160-b.value.length);
 document.getElementById("msg").addEventListener("submit",()=>document.getElementById("subj").value="[Portfolio] "+document.getElementById("topic").value);
 if(location.search.includes("sent=1"))document.getElementById("sent").hidden=false;
+</script>
+<!-- festive: index page only. Christmas 12-30 December, New Year 31 December-5 January. Preview: ?date=2027-01-01 -->
+<style>
+#xsw,#merry{display:none}
+body.season #xsw{position:fixed;top:12px;right:14px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(22,27,34,.94);border:1px solid #30363d;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;color:#e6edf3;cursor:pointer}
+#xsw i{width:42px;height:22px;border-radius:999px;background:#30363d;position:relative;transition:.25s}
+#xsw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#8b949e;transition:.25s}
+#xsw[aria-checked="true"] i{background:#2ea043;box-shadow:0 0 10px 3px rgba(72,230,110,.75)}
+#xsw[aria-checked="true"] i::after{left:23px;background:#fff;box-shadow:0 0 8px #fff}
+.xm,.ny,.fxc{display:none}body.xmas .xm,body.fx .fxc{display:block}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#ice{position:absolute;top:0;left:0;width:100%;height:150px;pointer-events:none;z-index:45}
+#drift{position:fixed;bottom:0;left:0;width:100%;height:56px;pointer-events:none;z-index:45}
+body.fx #merry{display:block;text-align:center;margin:1.6rem 0 1.2rem;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(1.9rem,6vw,3.2rem);letter-spacing:.06em;color:#ff5a5f;text-shadow:0 0 6px #fff,0 0 18px rgba(255,80,90,.7),0 3px 0 #146b3a}
+body.newyear #merry{color:#ffd76a;text-shadow:0 0 6px #fff,0 0 18px rgba(255,190,40,.8),0 3px 0 #7a2d8f;cursor:pointer;position:relative;z-index:50}
+#sndhint{display:block;font:400 .8rem -apple-system,sans-serif;letter-spacing:0;color:#8b949e;text-shadow:none}
+body.xmas{padding-top:8.5rem;padding-bottom:4.5rem}
+body.xmas .card,body.xmas .feature{position:relative}
+body.xmas .card::before,body.xmas .feature::before{content:"";position:absolute;left:6px;right:6px;top:-7px;height:13px;pointer-events:none;border-radius:12px 12px 0 0;background:radial-gradient(ellipse 14px 8px at 50% 20%,#fff 98%,transparent) 0 3px/34px 10px repeat-x,linear-gradient(#fff,#fff) top/100% 7px no-repeat}
+</style>
+<button id="xsw" type="button" role="switch" aria-checked="true"><span id="xlab">Effects OFF</span><i></i></button>
+<canvas id="sky" class="fxc" aria-hidden="true"></canvas>
+<svg id="ice" class="xm" aria-hidden="true"></svg>
+<svg id="drift" class="xm" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#dbe9f6" d="M0 60V34C90 6 180 48 290 30S470 4 590 32s220 14 330-6 200 8 280 0V60Z"/><path fill="#fff" d="M0 60V46c120-22 200 10 330-6s230 16 370 2 200-24 320-4 130-2 180-6v28Z"/></svg>
+<script>
+(()=>{
+const q=new URLSearchParams(location.search).get("date"),now=q?new Date(q+"T12:00"):new Date(),m=now.getMonth()+1,d=now.getDate();
+const season=m===12&&d>=12&&d<=30?"xmas":(m===12&&d===31)||(m===1&&d<=5)?"newyear":"";
+if(!season)return;
+const $=i=>document.getElementById(i),sw=$("xsw"),c=$("sky"),g=c.getContext("2d"),ice=$("ice"),title=$("merry"),ny=season==="newyear";
+let on=true,W,H,run=0,flakes=[],sparks=[],next=0,ac=null,last=0;
+try{on=localStorage.getItem("fx")!=="off"}catch(e){}
+document.body.classList.add("season");
+title.textContent=ny?"\u{1F386} HAPPY NEW YEAR \u{1F386}":"\u{1F384} MERRY CHRISTMAS \u{1F384}";
+if(ny){const h=document.createElement("span");h.id="sndhint";h.textContent="hover for fireworks (click once to allow sound)";title.append(h)}
+const R=(a,b)=>a+Math.random()*(b-a);
+function icicle(x,w,l,o){const L=[],Rt=[],n=7,bend=R(-2,2);
+ for(let i=0;i<=n;i++){const t=i/n,half=w/2*Math.pow(1-t,.8)*(i%2?1.18:.9),cx=x+bend*t*t,y=6+l*t;L.push((cx-half).toFixed(1)+" "+y.toFixed(1));Rt.unshift((cx+half).toFixed(1)+" "+y.toFixed(1))}
+ return '<path d="M'+L.concat(Rt).join("L")+'Z" fill="url(#ig)" opacity="'+o+'"/>'+(l>30?'<path d="M'+(x-w*.18)+' 10Q'+(x-w*.05)+' '+(l*.45)+' '+(x+bend*.4)+' '+(l*.72)+'" stroke="#fff" stroke-width="1" stroke-opacity="'+o*.8+'" fill="none"/>':"")}
+function frost(){const w=innerWidth;let s='<defs><linearGradient id="ig" x1="0" x2="1"><stop offset="0" stop-color="#7fb2df" stop-opacity=".85"/><stop offset=".35" stop-color="#f4fbff"/><stop offset=".6" stop-color="#a9d2f2" stop-opacity=".75"/><stop offset="1" stop-color="#5d8fc0" stop-opacity=".7"/></linearGradient></defs>';
+ for(let x=0;x<w;x+=R(5,11))s+=icicle(x,R(4,8),R(10,34),.55);
+ for(let x=R(0,12);x<w;x+=R(9,22)){const big=Math.random()<.16;s+=icicle(x,big?R(11,16):R(5,11),big?R(75,135):R(18,62),.95)}
+ let e="M0 0H"+w+"V8";for(let x=w;x>0;x-=24)e+="Q"+(x-12)+" "+R(9,17).toFixed(1)+" "+Math.max(0,x-24)+" 8";
+ ice.innerHTML=s+'<path d="'+e+'Z" fill="#d9eefc"/><path d="M0 2H'+w+'" stroke="#fff" stroke-width="4"/>'}
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;if(!ny){frost();flakes=Array.from({length:Math.min(160,W/8)},()=>({x:R(0,W),y:R(0,H),r:R(1,3.6),v:R(.4,1.4),p:R(0,6)}))}}
+function boom(){if(!ac||ac.state!=="running")return;const t=ac.currentTime+R(0,.12),sr=ac.sampleRate;
+ const noise=(at,len,type,f,vol)=>{const b=ac.createBuffer(1,Math.ceil(sr*len),sr),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3);
+  const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),gn=ac.createGain();s.buffer=b;fl.type=type;fl.frequency.value=f;gn.gain.value=vol;s.connect(fl).connect(gn).connect(ac.destination);s.start(at)};
+ noise(t,.35,"lowpass",R(500,1100),.5);
+ for(let i=0;i<28;i++)noise(t+.15+Math.random()*Math.random()*1.1,R(.006,.022),"highpass",R(1800,5000),R(.08,.3))}
+function burst(x=R(W*.1,W*.9),y=R(H*.1,H*.55)){const hue=R(0,360),kind=["peony","ring","willow","crackle","double"][Math.floor(R(0,5))],n=kind==="ring"?54:80;
+ for(let i=0;i<n;i++){const a=kind==="ring"?i/n*6.283:R(0,6.283),v=kind==="ring"?3.4:R(.6,4.2)*(kind==="double"&&i%2?.5:1);
+  sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,fade:kind==="willow"?.008:R(.013,.022),g:kind==="willow"?.045:.03,
+   col:kind==="willow"?"43,95%,65%":((kind==="double"&&i%2?(hue+160)%360:hue)+",95%,65%"),tw:kind==="crackle"})}
+ boom()}
+function frame(t){if(!on)return;g.clearRect(0,0,W,H);
+ if(ny){if(t>next){const a=ac;ac=null;burst();ac=a;next=t+R(1200,2600)}
+  sparks=sparks.filter(p=>p.life>0);
+  for(const p of sparks){const ox=p.x,oy=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+p.g;p.life-=p.fade;
+   if(p.tw&&p.life<.5&&Math.random()<.5)continue;
+   g.strokeStyle="hsla("+p.col+","+Math.max(0,p.life)+")";g.lineWidth=2;g.beginPath();g.moveTo(ox-p.vx*2,oy-p.vy*2);g.lineTo(p.x,p.y);g.stroke()}}
+ else{g.fillStyle="rgba(255,255,255,.9)";for(const f of flakes){f.y+=f.v;f.p+=.01;f.x+=Math.sin(f.p)*.4;if(f.y>H){f.y=-4;f.x=R(0,W)}g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}}
+ run=requestAnimationFrame(frame)}
+function set(v){on=v;const b=document.body.classList;b.toggle("fx",v);b.toggle("xmas",v&&!ny);b.toggle("newyear",v&&ny);sw.setAttribute("aria-checked",v);$("xlab").textContent=v?"Effects OFF":"Effects On";
+ cancelAnimationFrame(run);sparks=[];g.clearRect(0,0,c.width,c.height);if(v){size();run=requestAnimationFrame(frame)}else if(ac)ac.suspend();
+ try{localStorage.setItem("fx",v?"on":"off")}catch(e){}}
+function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(on&&ac.state!=="running")ac.resume()}catch(e){}}
+function volley(){if(!ny||!on||performance.now()-last<900)return;last=performance.now();if(ac)ac.resume();[0,220,480,800].forEach(t=>setTimeout(()=>on&&burst(),t))}
+if(ny){addEventListener("pointerdown",unlock);addEventListener("keydown",unlock);title.addEventListener("pointerenter",volley);title.addEventListener("click",()=>{unlock();setTimeout(volley,50)})}
+sw.onclick=()=>set(!on);addEventListener("resize",()=>{if(on)size()});set(on)})();
 </script>
 </body>
 </html>
