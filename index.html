@@ -232,7 +232,7 @@ b.addEventListener("input",()=>document.getElementById("left").textContent=160-b
 document.getElementById("msg").addEventListener("submit",()=>document.getElementById("subj").value="[Portfolio] "+document.getElementById("topic").value);
 if(location.search.includes("sent=1"))document.getElementById("sent").hidden=false;
 </script>
-<!-- festive: index page only. Christmas 12-30 December, New Year 31 December-5 January. Preview: ?date=2027-01-01 -->
+<!-- effects: index page only. Rest of year: dust motes, embers, mouse glow. Christmas 12-30 December, New Year 31 December-5 January. Preview: ?date=2027-01-01 -->
 <style>
 #xsw,#merry{display:none}
 body.season #xsw{position:fixed;top:12px;right:14px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(22,27,34,.94);border:1px solid #30363d;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;color:#e6edf3;cursor:pointer}
@@ -242,10 +242,11 @@ body.season #xsw{position:fixed;top:12px;right:14px;z-index:60;display:flex;alig
 #xsw[aria-checked="true"] i::after{left:23px;background:#fff;box-shadow:0 0 8px #fff}
 .xm,.ny,.fxc{display:none}body.xmas .xm,body.fx .fxc{display:block}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-#ice{position:absolute;top:0;left:0;width:100%;height:150px;pointer-events:none;z-index:45}
+#ice{position:fixed;top:0;left:0;width:100%;height:150px;pointer-events:none;z-index:45}
 #drift{position:fixed;bottom:0;left:0;width:100%;height:56px;pointer-events:none;z-index:45}
 body.fx #merry{display:block;text-align:center;margin:1.6rem 0 1.2rem;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(1.9rem,6vw,3.2rem);letter-spacing:.06em;color:#ff5a5f;text-shadow:0 0 6px #fff,0 0 18px rgba(255,80,90,.7),0 3px 0 #146b3a}
 body.newyear #merry{color:#ffd76a;text-shadow:0 0 6px #fff,0 0 18px rgba(255,190,40,.8),0 3px 0 #7a2d8f;cursor:pointer;position:relative;z-index:50}
+body.dust #merry{display:none}
 #sndhint{display:block;font:400 .8rem -apple-system,sans-serif;letter-spacing:0;color:#8b949e;text-shadow:none}
 body.xmas{padding-top:8.5rem;padding-bottom:12rem}
 #village{position:fixed;left:0;bottom:0;width:100%;height:78vh;z-index:-1;pointer-events:none}
@@ -264,13 +265,12 @@ body.xmas footer{background:rgba(13,17,23,.85);border-radius:10px;padding:.6rem}
 <script>
 (()=>{
 const q=new URLSearchParams(location.search).get("date"),now=q?new Date(q+"T12:00"):new Date(),m=now.getMonth()+1,d=now.getDate();
-const season=m===12&&d>=12&&d<=30?"xmas":(m===12&&d===31)||(m===1&&d<=5)?"newyear":"";
-if(!season)return;
-const $=i=>document.getElementById(i),sw=$("xsw"),c=$("sky"),g=c.getContext("2d"),ice=$("ice"),title=$("merry"),ny=season==="newyear";
-let on=true,W,H,run=0,flakes=[],sparks=[],next=0,ac=null,last=0;
+const season=m===12&&d>=12&&d<=30?"xmas":(m===12&&d===31)||(m===1&&d<=5)?"newyear":"dust";
+const $=i=>document.getElementById(i),sw=$("xsw"),c=$("sky"),g=c.getContext("2d"),ice=$("ice"),title=$("merry"),ny=season==="newyear",xm=season==="xmas",du=season==="dust";
+let on=true,W,H,run=0,flakes=[],sparks=[],trail=[],motes=[],embers=[],next=0,ac=null,last=0;
 try{on=localStorage.getItem("fx")!=="off"}catch(e){}
 document.body.classList.add("season");
-title.textContent=ny?"\u{1F386} HAPPY NEW YEAR \u{1F386}":"\u{1F384} MERRY CHRISTMAS \u{1F384}";
+title.textContent=du?"":ny?"\u{1F386} HAPPY NEW YEAR \u{1F386}":"\u{1F384} MERRY CHRISTMAS \u{1F384}";
 if(ny){const h=document.createElement("span");h.id="sndhint";h.textContent="hover for fireworks (click once to allow sound)";title.append(h)}
 const R=(a,b)=>a+Math.random()*(b-a);
 function icicle(x,w,l,o){const L=[],Rt=[],n=7,bend=R(-2,2);
@@ -303,7 +303,17 @@ function gifts(){const box=(x,y,w,h,col,rib,tilt)=>{const c=x+w/2,d="rgba(0,0,0,
   return '<g transform="rotate('+tilt+' '+c+' '+(y+h)+')"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+col+'"/><rect x="'+(x+w*.7)+'" y="'+y+'" width="'+w*.3+'" height="'+h+'" rx="6" fill="'+d+'"/><rect x="'+(c-w*.09)+'" y="'+y+'" width="'+w*.18+'" height="'+h+'" fill="'+rib+'"/><rect x="'+(x-5)+'" y="'+(y-6)+'" width="'+(w+10)+'" height="'+h*.24+'" rx="5" fill="'+col+'" stroke="'+d+'" stroke-width="2"/><rect x="'+(c-w*.09)+'" y="'+(y-6)+'" width="'+w*.18+'" height="'+h*.24+'" fill="'+rib+'"/><path d="M'+c+' '+(y-6)+'c'+(-w*.45)+' '+(-w*.05)+' '+(-w*.4)+' '+(-w*.38)+' '+(-w*.12)+' '+(-w*.24)+'zM'+c+' '+(y-6)+'c'+w*.45+' '+(-w*.05)+' '+w*.4+' '+(-w*.38)+' '+w*.12+' '+(-w*.24)+'z" fill="'+rib+'" stroke="'+d+'" stroke-width="2"/><circle cx="'+c+'" cy="'+(y-8)+'" r="'+w*.08+'" fill="'+rib+'" stroke="'+d+'" stroke-width="2"/></g>'};
  $("giftL").innerHTML=box(14,76,104,96,"#d63a3a","#ffd45a",-4)+box(112,118,70,56,"#2e9e62","#fff",6)+box(78,142,46,34,"#4a7fe0","#e8f0ff",-8);
  $("giftR").innerHTML=box(82,70,100,102,"#7d4bc4","#8ff0ff",4)+box(16,114,74,60,"#2f86c9","#ff5d6c",-6)+box(70,140,48,36,"#f0a12e","#b5232f",9)}
-function size(){W=c.width=innerWidth;H=c.height=innerHeight;if(!ny){frost();if(!$("village").firstChild){scene();gifts()}flakes=Array.from({length:Math.min(160,W/8)},()=>({x:R(0,W),y:R(0,H),r:R(1,3.6),v:R(.4,1.4),p:R(0,6)}))}}
+const ember=()=>({x:R(0,W),y:H+R(0,40),r:R(.8,2.4),vy:R(.35,1.2),p:R(0,6),life:1,fade:R(.0015,.005)});
+function dust(t){
+ for(const m of motes){m.p+=.006;m.x=(m.x+m.vx+Math.sin(m.p)*.12+W)%W;m.y=(m.y+m.vy+H)%H;g.fillStyle="rgba(230,215,180,"+(.12+.22*(1+Math.sin(m.p*3))/2)+")";g.beginPath();g.arc(m.x,m.y,m.r,0,7);g.fill()}
+ g.globalCompositeOperation="lighter";
+ embers.forEach((e,i)=>{e.p+=.03;e.y-=e.vy;e.x+=Math.sin(e.p)*.45;e.life-=e.fade;if(e.life<=0||e.y<-10){embers[i]=ember();return}
+  const a=e.life*(.7+.3*Math.sin(e.p*7));for(const [k,o] of [[4,.1],[2,.25],[1,.95]]){g.fillStyle="rgba(255,"+Math.round(90+110*e.life)+",40,"+a*o+")";g.beginPath();g.arc(e.x,e.y,e.r*k,0,7);g.fill()}});
+ const now=performance.now();trail=trail.filter(p=>now-p.t<450);g.lineCap="round";
+ for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],l=1-(now-b.t)/450;for(const [w,o] of [[18,.08],[9,.18],[3,.8]]){g.strokeStyle="rgba(255,170,70,"+l*o+")";g.lineWidth=w*l;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+ g.globalCompositeOperation="source-over"}
+if(du)addEventListener("pointermove",e=>{if(on)trail.push({x:e.clientX,y:e.clientY,t:performance.now()})});
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;if(du){motes=Array.from({length:Math.min(90,W/14)},()=>({x:R(0,W),y:R(0,H),r:R(.6,1.8),vx:R(-.08,.12),vy:R(-.1,.06),p:R(0,6)}));embers=Array.from({length:Math.min(40,W/30)},()=>({...ember(),y:R(H*.3,H)}))}if(xm){frost();if(!$("village").firstChild){scene();gifts()}flakes=Array.from({length:Math.min(160,W/8)},()=>({x:R(0,W),y:R(0,H),r:R(1,3.6),v:R(.4,1.4),p:R(0,6)}))}}
 function boom(){if(!ac||ac.state!=="running")return;const t=ac.currentTime+R(0,.12),sr=ac.sampleRate;
  const noise=(at,len,type,f,vol)=>{const b=ac.createBuffer(1,Math.ceil(sr*len),sr),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3);
   const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),gn=ac.createGain();s.buffer=b;fl.type=type;fl.frequency.value=f;gn.gain.value=vol;s.connect(fl).connect(gn).connect(ac.destination);s.start(at)};
@@ -320,10 +330,11 @@ function frame(t){if(!on)return;g.clearRect(0,0,W,H);
   for(const p of sparks){const ox=p.x,oy=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+p.g;p.life-=p.fade;
    if(p.tw&&p.life<.5&&Math.random()<.5)continue;
    g.strokeStyle="hsla("+p.col+","+Math.max(0,p.life)+")";g.lineWidth=2;g.beginPath();g.moveTo(ox-p.vx*2,oy-p.vy*2);g.lineTo(p.x,p.y);g.stroke()}}
+ else if(du)dust(t);
  else{g.fillStyle="rgba(255,255,255,.9)";for(const f of flakes){f.y+=f.v;f.p+=.01;f.x+=Math.sin(f.p)*.4;if(f.y>H){f.y=-4;f.x=R(0,W)}g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}}
  run=requestAnimationFrame(frame)}
-function set(v){on=v;const b=document.body.classList;b.toggle("fx",v);b.toggle("xmas",v&&!ny);b.toggle("newyear",v&&ny);sw.setAttribute("aria-checked",v);$("xlab").textContent=v?"Effects OFF":"Effects On";
- cancelAnimationFrame(run);sparks=[];g.clearRect(0,0,c.width,c.height);if(v){size();run=requestAnimationFrame(frame)}else if(ac)ac.suspend();
+function set(v){on=v;const b=document.body.classList;b.toggle("fx",v);b.toggle("xmas",v&&xm);b.toggle("dust",v&&du);b.toggle("newyear",v&&ny);sw.setAttribute("aria-checked",v);$("xlab").textContent=v?"Effects OFF":"Effects On";
+ cancelAnimationFrame(run);sparks=[];trail=[];g.clearRect(0,0,c.width,c.height);if(v){size();run=requestAnimationFrame(frame)}else if(ac)ac.suspend();
  try{localStorage.setItem("fx",v?"on":"off")}catch(e){}}
 function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(on&&ac.state!=="running")ac.resume()}catch(e){}}
 function volley(){if(!ny||!on||performance.now()-last<900)return;last=performance.now();if(ac)ac.resume();[0,220,480,800].forEach(t=>setTimeout(()=>on&&burst(),t))}
