@@ -8,12 +8,14 @@ document.head.append(css);
 const glow=Object.assign(document.createElement("div"),{id:"fxglow"}),c=Object.assign(document.createElement("canvas"),{id:"fxdust"}),b=Object.assign(document.createElement("button"),{id:"fxbtn",type:"button"});
 document.body.append(glow,c);b.setAttribute("role","switch");b.innerHTML="<span></span><i></i>";document.body.append(b);
 const g=c.getContext("2d");let W,H,id=0,last=0,D=[];
-const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.min(220,Math.round(W*H/7000));D=Array.from({length:n},()=>[Math.random()*W,Math.random()*H,.8+Math.random()*1.6,Math.random()*6.28])};
+let PX=-1e4,PY=-1e4;const RAD=195;addEventListener("pointermove",e=>{PX=e.clientX;PY=e.clientY},{passive:true});for(const t of ["pointerup","pointercancel"])addEventListener(t,e=>{if(e.pointerType!=="mouse")PX=PY=-1e4});document.documentElement.addEventListener("pointerleave",()=>{PX=PY=-1e4});function repel(o,x,y){const dx=x+o.ox-PX,dy=y+o.oy-PY,d=Math.hypot(dx,dy)||1,f=d<RAD?3*(1-d/RAD)**2:0;o.ux=(o.ux+f*dx/d-0.012*o.ox)*0.88;o.uy=(o.uy+f*dy/d-0.012*o.oy)*0.88;o.ox+=o.ux;o.oy+=o.uy}
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.min(220,Math.round(W*H/7000));D=Array.from({length:n},()=>[Math.random()*W,Math.random()*H,.8+Math.random()*1.6,Math.random()*6.28]).map(m=>Object.assign(m,{ox:0,oy:0,ux:0,uy:0}))};
 addEventListener("resize",size);size();
 addEventListener("pointermove",e=>{document.documentElement.style.setProperty("--mx",e.clientX+"px");document.documentElement.style.setProperty("--my",e.clientY+"px")},{passive:true});
 function draw(ms){id=requestAnimationFrame(draw);if(ms-last<40)return;last=ms;const t=ms/1000;g.clearRect(0,0,W,H);g.fillStyle="#ffe9bd";
-for(const m of D){m[0]=(m[0]+Math.sin(t*.3+m[3])*.25+W)%W;m[1]=(m[1]-.12-m[2]*.05+H)%H;g.globalAlpha=Math.max(.05,.35+.35*Math.sin(t*1.3+m[3]*3));g.beginPath();g.arc(m[0],m[1],m[2],0,6.3);g.fill()}}
+for(const m of D){m[0]=(m[0]+Math.sin(t*.3+m[3])*.25+W)%W;m[1]=(m[1]-.12-m[2]*.05+H)%H;repel(m,m[0],m[1]);g.globalAlpha=Math.max(.05,.35+.35*Math.sin(t*1.3+m[3]*3));g.beginPath();g.arc(m[0]+m.ox,m[1]+m.oy,m[2],0,6.3);g.fill()}}
 function set(){glow.hidden=c.hidden=!on;cancelAnimationFrame(id);if(on)id=requestAnimationFrame(draw);b.firstChild.textContent=on?"Effects OFF":"Effects On";b.setAttribute("aria-checked",on)}
 b.onclick=()=>{on=!on;try{localStorage.setItem(key,on?"on":"off")}catch(e){}set()};
+const ft=document.querySelector("footer");if(ft)ft.insertAdjacentHTML("beforeend",'<details style="max-width:560px;margin:.8rem auto;text-align:left;font-size:.85rem"><summary style="cursor:pointer;text-align:center">&#129522; The maths of the magnet spell</summary><p>Each mote keeps its normal drifting path, plus an offset from it that starts at zero.</p><p>If the pointer is closer than R: <code>push = k &times; (1 &minus; d/R)&sup2;</code>, aimed directly away from it.</p><p>Every frame: <code>speed = (speed + push &minus; s &times; offset) &times; damping</code>, then <code>offset = offset + speed</code>.</p><p>The push is the magnet, <code>s &times; offset</code> is a spring pulling the mote home, and damping stops it bouncing forever.</p></details>');
 set();
 })();

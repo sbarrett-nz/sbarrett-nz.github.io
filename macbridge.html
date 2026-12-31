@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mac bridge - Simon Barrett</title>
+<style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --brass: #d97706;
+      --green: #2ea043;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .contact-bar a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact-bar a:hover { text-decoration: underline; }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+    video {
+      width: 100%;
+      display: block;
+      max-height: 520px;
+    }
+    .video-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+    }
+    .feature h3 {
+      font-size: 1rem;
+      color: var(--brass);
+      margin-bottom: 0.4rem;
+    }
+    .feature p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .tag {
+      background: #21262d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    ul.highlights {
+      margin-left: 1.25rem;
+      color: var(--text);
+    }
+    ul.highlights li {
+      margin-bottom: 0.55rem;
+      font-size: 0.95rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  
+    a { color: var(--accent); }
+    nav { display:flex; gap:1.25rem; align-items:center; margin-bottom:1.5rem; font-size:.95rem; }
+    nav a { text-decoration:none; }
+    nav details { position:relative; }
+    nav summary { cursor:pointer; color:var(--accent); list-style:none; }
+    nav summary::-webkit-details-marker { display:none; }
+    nav details ul { position:absolute; top:1.9rem; left:0; z-index:5; list-style:none; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:.5rem .9rem; white-space:nowrap; }
+    .featured { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; align-items:center; }
+    .featured img, .shot { width:100%; display:block; border-radius:8px; border:1px solid var(--border); }
+    @media (max-width:700px) { .featured { grid-template-columns:1fr; } }
+    .doc table { border-collapse:collapse; width:100%; margin:.75rem 0; font-size:.88rem; display:block; overflow-x:auto; }
+    .doc td, .doc th { border:1px solid var(--border); padding:.35rem .55rem; text-align:left; vertical-align:top; }
+    .doc h2 { margin-top:2rem; } .doc h3 { margin:1.25rem 0 .5rem; color:var(--brass); }
+    .doc p, .doc ul { margin-bottom:.75rem; } .doc ul { margin-left:1.25rem; }
+    .doc blockquote { border-left:4px solid var(--accent); padding-left:.9rem; margin-bottom:.9rem; color:var(--muted); }
+
+    form label { display:block; margin-bottom:.8rem; font-size:.9rem; }
+    form input:not([type=hidden]), form textarea { display:block; width:100%; margin-top:.25rem; padding:.55rem; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; font:inherit; }
+    form button { background:var(--accent); color:#04121c; border:0; border-radius:6px; padding:.55rem 1.4rem; font-weight:600; cursor:pointer; margin-bottom:.6rem; }
+.li{display:inline-flex;align-items:center;gap:.35rem;margin-left:.6rem;padding:.2rem .6rem;border:1px solid var(--border);border-radius:6px;font-size:.9rem;font-weight:600;letter-spacing:0;vertical-align:middle;color:var(--accent);text-decoration:none}
+</style>
+
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="character.html">Character sheet</a><details><summary>Projects &#9662;</summary><ul><li><a href="strangebot.html">StrangeBot</a></li><li><a href="macbridge.html">Mac bridge</a></li></ul></details><details><summary>3D Prints &#9662;</summary><ul><li><a href="nunchucks.html">Pool noodle nunchucks</a></li><li><a href="sr71.html">SR-71 kit (in progress)</a></li><li><a href="turtle.html">Turtle back scratcher</a></li><li><a href="workmate.html">Saw foot rescue</a></li><li><a href="catbus.html">Ghibli Catbus</a></li></ul></details><details><summary>Game Design &#9662;</summary><ul><li><a href="gamedesign.html">LittleBigPlanet</a></li></ul></details></nav>
+<div class="container">
+<header>
+<div class="badge">Project</div>
+<h1>The Mac Bridge</h1>
+<p class="subtitle">A small server of my own that lets an AI in the cloud work on my computer.</p>
+</header>
+<div style="text-align:center;margin:1.5rem 0"><img src="mcp-banner.jpg" alt="Blender MCP: connect Blender to Claude via MCP" style="max-width:100%;width:480px;height:auto;border-radius:10px;border:2px solid #f5792a"></div>
+<section>
+<h2>First, the back door: Blender</h2>
+<div class="card">
+<p>The AI could not see my machine. It could, however, talk to Blender. The Blender MCP add-on runs a small server inside Blender (port 9876) and lets Claude run Python in it.</p><p>Python inside Blender is still Python, running as me. So it could read and write ordinary files too, not just 3D models. A modelling program became a file courier.</p><ul class="highlights"><li>Install and enable the add-on in Blender</li><li>Start its server, so Claude Desktop can connect</li><li>Ask for file work to be done through Blender, and check the connection before blaming anything else</li><li>Catch: Blender had to be open, and a hung call meant waiting. Hence the Mac bridge below</li></ul><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;align-items:start;margin:1rem 0"><figure style="margin:0"><img class="shot" loading="lazy" style="width:100%;height:auto" src="mcp-1.jpg" alt="The add-on connected inside Blender"><figcaption style="opacity:.75;font-size:.9rem">The add-on connected inside Blender</figcaption></figure><figure style="margin:0"><img class="shot" loading="lazy" style="width:100%;height:auto" src="mcp-2.jpg" alt="Checking the link before trusting it"><figcaption style="opacity:.75;font-size:.9rem">Checking the link before trusting it</figcaption></figure></div>
+</div>
+</section>
+<section>
+<h2>How it fits together</h2>
+<div class="card">
+<svg viewBox="0 0 760 210" style="width:100%;height:auto" font-family="system-ui,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker></defs><rect x="10" y="20" width="210" height="70" rx="10" fill="#161b22" stroke="#a371f7" stroke-width="2"/><text x="115.0" y="51" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">Claude</text><text x="115.0" y="73" fill="#8b949e" font-size="13" text-anchor="middle">cloud model</text><rect x="280" y="20" width="200" height="70" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/><text x="380.0" y="51" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">Desktop app</text><text x="380.0" y="73" fill="#8b949e" font-size="13" text-anchor="middle">on my Mac</text><rect x="540" y="20" width="210" height="70" rx="10" fill="#161b22" stroke="#2ea043" stroke-width="2"/><text x="645.0" y="51" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">mac-bridge</text><text x="645.0" y="73" fill="#8b949e" font-size="13" text-anchor="middle">my MCP server</text><path d="M222 55L276 55" stroke="#58a6ff" stroke-width="3" marker-end="url(#a)"/><path d="M482 55L536 55" stroke="#58a6ff" stroke-width="3" marker-end="url(#a)"/><rect x="540" y="130" width="210" height="70" rx="10" fill="#161b22" stroke="#d29922" stroke-width="2"/><text x="645.0" y="161" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">My files and tools</text><text x="645.0" y="183" fill="#8b949e" font-size="13" text-anchor="middle">as my user</text><path d="M645 92L645 126" stroke="#58a6ff" stroke-width="3" marker-end="url(#a)"/><rect x="280" y="130" width="200" height="70" rx="10" fill="#161b22" stroke="#f85149" stroke-width="2"/><text x="380.0" y="161" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">Run log</text><text x="380.0" y="183" fill="#8b949e" font-size="13" text-anchor="middle">every call and why</text><path d="M538 165L484 165" stroke="#58a6ff" stroke-width="3" marker-end="url(#a)"/></svg>
+</div>
+</section>
+<section>
+<h2>Why I set it up</h2>
+<div class="card">
+<svg viewBox="0 0 760 200" style="width:100%;height:auto" font-family="system-ui,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker></defs><text x="10" y="20" fill="#f85149" font-size="15">Before</text><rect x="10" y="30" width="220" height="70" rx="10" fill="#161b22" stroke="#a371f7" stroke-width="2"/><text x="120.0" y="61" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">Claude</text><text x="120.0" y="83" fill="#8b949e" font-size="13" text-anchor="middle">wants a file</text><rect x="280" y="30" width="200" height="70" rx="10" fill="#161b22" stroke="#d29922" stroke-width="2"/><text x="380.0" y="61" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">Blender bridge</text><text x="380.0" y="83" fill="#8b949e" font-size="13" text-anchor="middle">Blender must be open</text><rect x="540" y="30" width="210" height="70" rx="10" fill="#161b22" stroke="#8b949e" stroke-width="2"/><text x="645.0" y="61" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">My Mac</text><text x="645.0" y="83" fill="#8b949e" font-size="13" text-anchor="middle">a 3D app as a courier</text><path d="M232 65L276 65" stroke="#58a6ff" stroke-width="3" marker-end="url(#a)"/><path d="M482 65L536 65" stroke="#58a6ff" stroke-width="3" marker-end="url(#a)"/><text x="10" y="125" fill="#2ea043" font-size="15">After</text><rect x="10" y="130" width="220" height="70" rx="10" fill="#161b22" stroke="#a371f7" stroke-width="2"/><text x="120.0" y="161" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">Claude</text><text x="120.0" y="183" fill="#8b949e" font-size="13" text-anchor="middle">wants a file</text><rect x="280" y="130" width="200" height="70" rx="10" fill="#161b22" stroke="#2ea043" stroke-width="2"/><text x="380.0" y="161" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">mac-bridge</text><text x="380.0" y="183" fill="#8b949e" font-size="13" text-anchor="middle">two tools, nothing else</text><rect x="540" y="130" width="210" height="70" rx="10" fill="#161b22" stroke="#8b949e" stroke-width="2"/><text x="645.0" y="161" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="middle">My Mac</text><text x="645.0" y="183" fill="#8b949e" font-size="13" text-anchor="middle">Blender stays shut</text><path d="M232 165L276 165" stroke="#58a6ff" stroke-width="3" marker-end="url(#a)"/><path d="M482 165L536 165" stroke="#58a6ff" stroke-width="3" marker-end="url(#a)"/></svg><ul class="highlights"><li>Reaching files should not require a 3D modelling program to be running</li><li>Just two tools: run a Python script, and read a text file</li><li>Every run is logged with the stated reason, so I can check what was done</li><li>No network port: the desktop app talks to it directly</li><li>Standard library only, so there is little to install or break</li></ul>
+</div>
+</section>
+<section>
+<h2>The gremlin</h2>
+<div class="card">
+<p>macOS privacy controls blocked it from my Documents folder. The fix was to wrap it in a tiny app of its own, so it could be granted its own permission.</p>
+</div>
+</section>
+<section>
+<h2>The honest bit</h2>
+<div class="card">
+<p>A bridge that runs Python as me can do anything I can. The log records it but does not prevent it, so it gets treated with respect.</p>
+</div>
+</section>
+<footer>Simon Barrett &bull; Auckland, NZ</footer>
+</div>
+<script src="fx.js"></script>
+</body>
+</html>

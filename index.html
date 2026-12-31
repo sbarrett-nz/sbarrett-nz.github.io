@@ -175,7 +175,7 @@
 <body>
 <div class="container">
 <div id="merry"></div>
-<nav><a href="index.html">Home</a><details><summary>Projects &#9662;</summary><ul><li><a href="strangebot.html">StrangeBot</a></li></ul></details><details><summary>3D Prints &#9662;</summary><ul><li><a href="nunchucks.html">Pool noodle nunchucks</a></li><li><a href="sr71.html">SR-71 kit (in progress)</a></li></ul></details></nav>
+<nav><a href="index.html">Home</a><a href="character.html">Character sheet</a><details><summary>Projects &#9662;</summary><ul><li><a href="strangebot.html">StrangeBot</a></li><li><a href="macbridge.html">Mac bridge</a></li></ul></details><details><summary>3D Prints &#9662;</summary><ul><li><a href="nunchucks.html">Pool noodle nunchucks</a></li><li><a href="sr71.html">SR-71 kit (in progress)</a></li><li><a href="turtle.html">Turtle back scratcher</a></li><li><a href="workmate.html">Saw foot rescue</a></li><li><a href="catbus.html">Ghibli Catbus</a></li></ul></details><details><summary>Game Design &#9662;</summary><ul><li><a href="gamedesign.html">LittleBigPlanet</a></li></ul></details></nav>
 <header>
       <span class="badge">Auckland, NZ &bull; NZ Citizen</span>
       <h1>Simon Barrett <a class="li" href="https://www.linkedin.com/in/simon-barrett-825a7139/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>LinkedIn</a></h1>
@@ -225,7 +225,7 @@
 </form>
 </div>
 </section>
-<footer>Simon Barrett &bull; Auckland, New Zealand<br>Date created 26/12/26 &bull; <img src="https://hits.sh/sbarrett-nz.github.io.svg?label=page%20views" alt="page view counter" onerror="this.style.display='none'" style="vertical-align:middle" /></footer>
+<footer>Simon Barrett &bull; Auckland, New Zealand<br>Date created 26/12/26 &bull; <img src="https://hits.sh/sbarrett-nz.github.io.svg?label=page%20views" alt="page view counter" onerror="this.style.display='none'" style="vertical-align:middle" /><details style="max-width:560px;margin:.8rem auto;text-align:left;font-size:.85rem"><summary style="cursor:pointer;text-align:center">&#129522; The maths of the magnet spell</summary><p>Each mote keeps its normal drifting path, plus an offset from it that starts at zero.</p><p>If the pointer is closer than R: <code>push = k &times; (1 &minus; d/R)&sup2;</code>, aimed directly away from it.</p><p>Every frame: <code>speed = (speed + push &minus; s &times; offset) &times; damping</code>, then <code>offset = offset + speed</code>.</p><p>The push is the magnet, <code>s &times; offset</code> is a spring pulling the mote home, and damping stops it bouncing forever.</p></details></footer>
 </div>
 <script>
 const b=document.getElementById("body");
@@ -269,6 +269,8 @@ const q=new URLSearchParams(location.search).get("date"),now=q?new Date(q+"T12:0
 const season=m===12&&d>=12&&d<=30?"xmas":(m===12&&d===31)||(m===1&&d<=5)?"newyear":"dust";
 const $=i=>document.getElementById(i),sw=$("xsw"),c=$("sky"),g=c.getContext("2d"),ice=$("ice"),title=$("merry"),ny=season==="newyear",xm=season==="xmas",du=season==="dust";
 let on=true,W,H,run=0,flakes=[],sparks=[],trail=[],motes=[],embers=[],next=0,ac=null,last=0;
+let PX=-1e4,PY=-1e4;const RAD=195;addEventListener("pointermove",e=>{PX=e.clientX;PY=e.clientY},{passive:true});for(const t of ["pointerup","pointercancel"])addEventListener(t,e=>{if(e.pointerType!=="mouse")PX=PY=-1e4});document.documentElement.addEventListener("pointerleave",()=>{PX=PY=-1e4});function repel(o,x,y){const dx=x+o.ox-PX,dy=y+o.oy-PY,d=Math.hypot(dx,dy)||1,f=d<RAD?1.1*(1-d/RAD)**2:0;o.ux=(o.ux+f*dx/d-0.004*o.ox)*0.94;o.uy=(o.uy+f*dy/d-0.004*o.oy)*0.94;o.ox+=o.ux;o.oy+=o.uy}
+
 try{on=localStorage.getItem("fx")!=="off"}catch(e){}
 document.body.classList.add("season");
 title.textContent=du?"":ny?"\u{1F386} HAPPY NEW YEAR \u{1F386}":"\u{1F384} MERRY CHRISTMAS \u{1F384}";
@@ -306,10 +308,10 @@ function gifts(){const box=(x,y,w,h,col,rib,tilt)=>{const c=x+w/2,d="rgba(0,0,0,
  $("giftR").innerHTML=box(82,70,100,102,"#7d4bc4","#8ff0ff",4)+box(16,114,74,60,"#2f86c9","#ff5d6c",-6)+box(70,140,48,36,"#f0a12e","#b5232f",9)}
 const ember=()=>({x:R(0,W),y:H+R(0,40),r:R(.8,2.4),vy:R(.35,1.2),p:R(0,6),life:1,fade:R(.0015,.005)});
 function dust(t){
- for(const m of motes){m.p+=.006;m.x=(m.x+m.vx+Math.sin(m.p)*.12+W)%W;m.y=(m.y+m.vy+H)%H;g.fillStyle="rgba(230,215,180,"+(.12+.22*(1+Math.sin(m.p*3))/2)+")";g.beginPath();g.arc(m.x,m.y,m.r,0,7);g.fill()}
+ for(const m of motes){m.ox??=(m.ux=m.uy=m.oy=0);m.p+=.006;m.x=(m.x+m.vx+Math.sin(m.p)*.12+W)%W;m.y=(m.y+m.vy+H)%H;g.fillStyle="rgba(230,215,180,"+(.12+.22*(1+Math.sin(m.p*3))/2)+")";g.beginPath();repel(m,m.x,m.y);g.arc(m.x+m.ox,m.y+m.oy,m.r,0,7);g.fill()}
  g.globalCompositeOperation="lighter";
- embers.forEach((e,i)=>{e.p+=.03;e.y-=e.vy;e.x+=Math.sin(e.p)*.45;e.life-=e.fade;if(e.life<=0||e.y<-10){embers[i]=ember();return}
-  const a=e.life*(.7+.3*Math.sin(e.p*7));for(const [k,o] of [[4,.1],[2,.25],[1,.95]]){g.fillStyle="rgba(255,"+Math.round(90+110*e.life)+",40,"+a*o+")";g.beginPath();g.arc(e.x,e.y,e.r*k,0,7);g.fill()}});
+ embers.forEach((e,i)=>{e.p+=.03;e.y-=e.vy;e.x+=Math.sin(e.p)*.45;e.life-=e.fade;if(e.life<=0||e.y<-10){embers[i]=ember();return}e.ox??=(e.ux=e.uy=e.oy=0);repel(e,e.x,e.y);
+  const a=e.life*(.7+.3*Math.sin(e.p*7));for(const [k,o] of [[4,.1],[2,.25],[1,.95]]){g.fillStyle="rgba(255,"+Math.round(90+110*e.life)+",40,"+a*o+")";g.beginPath();g.arc(e.x+e.ox,e.y+e.oy,e.r*k,0,7);g.fill()}});
  const now=performance.now();trail=trail.filter(p=>now-p.t<450);g.lineCap="round";
  for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],l=1-(now-b.t)/450;for(const [w,o] of [[18,.08],[9,.18],[3,.8]]){g.strokeStyle="rgba(255,170,70,"+l*o+")";g.lineWidth=w*l;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
  g.globalCompositeOperation="source-over"}
