@@ -344,5 +344,6 @@ function volley(){if(!ny||!on||performance.now()-last<900)return;last=performanc
 if(ny){addEventListener("pointerdown",unlock);addEventListener("keydown",unlock);title.addEventListener("pointerenter",volley);title.addEventListener("click",()=>{unlock();setTimeout(volley,50)})}
 sw.onclick=()=>set(!on);addEventListener("resize",()=>{if(on)size()});set(on)})();
 </script>
+<script src="nav.js"></script>
 </body>
 </html>
