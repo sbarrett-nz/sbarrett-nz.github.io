@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pool noodle nunchucks | Simon Barrett 3D Prints</title>
+<style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --brass: #d97706;
+      --green: #2ea043;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .shot { width:100%; display:block; border-radius:8px; border:1px solid var(--border); }
+    ul.highlights {
+      margin-left: 1.25rem;
+      color: var(--text);
+    }
+    ul.highlights li {
+      margin-bottom: 0.55rem;
+      font-size: 0.95rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    a { color: var(--accent); text-decoration:none; }
+    nav { display:flex; gap:1.25rem; align-items:center; margin-bottom:1.5rem; font-size:.95rem; }
+    nav summary { cursor:pointer; color:var(--accent); list-style:none; }
+    nav summary::-webkit-details-marker { display:none; }
+    nav details ul { position:absolute; z-index:5; list-style:none; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:.5rem .9rem; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="container">
+<nav><a href="index.html">Home</a>
+  <details><summary>Projects &#9662;</summary><ul><li><a href="strangebot.html">StrangeBot</a></li></ul></details>
+  <details><summary>3D Prints &#9662;</summary><ul><li><a href="nunchucks.html">Pool noodle nunchucks</a></li></ul></details>
+</nav>
+<header>
+<span class="badge">3D Prints</span>
+<h1>Foam pool noodle nunchucks</h1>
+<p class="subtitle">A printed chain, two screw plugs and a sacrificed pool noodle. Safety by foam.</p>
+</header>
+<section><img class="shot" src="nunchucks-studio.jpg" alt="Finished nunchucks: two purple foam noodle handles joined by a green printed chain"></section>
+<section><h2>The build</h2><div class="card"><ul class="highlights">
+<li>A three-link chain with a threaded plug at each end. The plugs screw into short lengths of pool noodle.</li>
+<li>Modelled in Blender. The chain prints already linked, in one job, so there are no glued joints to let go mid-swing.</li>
+<li>Printed with the plugs standing upright, using tree supports and a brim.</li>
+</ul></div></section>
+<section><h2>Straight off the printer</h2><img class="shot" src="nunchucks-print.jpg" alt="Chain and plugs on the print bed"></section>
+<section><h2>Planning the supports</h2><img class="shot" src="nunchucks-slicer.jpg" alt="Slicer preview showing tree supports"></section>
+<section><h2>What it taught me</h2><div class="card"><ul class="highlights">
+<li>The overhang at the top inside of each plug eye is the weak spot: unsupported layers there fail to close.</li>
+<li>Removing a forest of tree supports from interlinked parts takes patience. Model orientation is worth planning first.</li>
+</ul></div></section>
+<footer>Simon Barrett &bull; Auckland, NZ</footer>
+</div>
+</body>
+</html>
