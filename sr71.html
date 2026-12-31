@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SR-71 Blackbird kit (in progress) - Simon Barrett</title>
+<style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --brass: #d97706;
+      --green: #2ea043;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .contact-bar a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact-bar a:hover { text-decoration: underline; }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+    video {
+      width: 100%;
+      display: block;
+      max-height: 520px;
+    }
+    .video-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+    }
+    .feature h3 {
+      font-size: 1rem;
+      color: var(--brass);
+      margin-bottom: 0.4rem;
+    }
+    .feature p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .tag {
+      background: #21262d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    ul.highlights {
+      margin-left: 1.25rem;
+      color: var(--text);
+    }
+    ul.highlights li {
+      margin-bottom: 0.55rem;
+      font-size: 0.95rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  
+    a { color: var(--accent); }
+    nav { display:flex; gap:1.25rem; align-items:center; margin-bottom:1.5rem; font-size:.95rem; }
+    nav a { text-decoration:none; }
+    nav details { position:relative; }
+    nav summary { cursor:pointer; color:var(--accent); list-style:none; }
+    nav summary::-webkit-details-marker { display:none; }
+    nav details ul { position:absolute; top:1.9rem; left:0; z-index:5; list-style:none; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:.5rem .9rem; white-space:nowrap; }
+    .featured { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; align-items:center; }
+    .featured img, .shot { width:100%; display:block; border-radius:8px; border:1px solid var(--border); }
+    @media (max-width:700px) { .featured { grid-template-columns:1fr; } }
+    .doc table { border-collapse:collapse; width:100%; margin:.75rem 0; font-size:.88rem; display:block; overflow-x:auto; }
+    .doc td, .doc th { border:1px solid var(--border); padding:.35rem .55rem; text-align:left; vertical-align:top; }
+    .doc h2 { margin-top:2rem; } .doc h3 { margin:1.25rem 0 .5rem; color:var(--brass); }
+    .doc p, .doc ul { margin-bottom:.75rem; } .doc ul { margin-left:1.25rem; }
+    .doc blockquote { border-left:4px solid var(--accent); padding-left:.9rem; margin-bottom:.9rem; color:var(--muted); }
+
+    form label { display:block; margin-bottom:.8rem; font-size:.9rem; }
+    form input:not([type=hidden]), form textarea { display:block; width:100%; margin-top:.25rem; padding:.55rem; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; font:inherit; }
+    form button { background:var(--accent); color:#04121c; border:0; border-radius:6px; padding:.55rem 1.4rem; font-weight:600; cursor:pointer; margin-bottom:.6rem; }
+.li{display:inline-flex;align-items:center;gap:.35rem;margin-left:.6rem;padding:.2rem .6rem;border:1px solid var(--border);border-radius:6px;font-size:.9rem;font-weight:600;letter-spacing:0;vertical-align:middle;color:var(--accent);text-decoration:none}
+</style>
+<style>
+.board{perspective:1600px;cursor:pointer;margin:0 0 .5rem}
+.flip{display:grid;transform-style:preserve-3d;transition:transform .9s}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;border:10px solid #b9bec4;box-sizing:border-box;min-width:0}
+.front{background:#f7f8f6;color:#1d3f8f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1rem;font-family:"Bradley Hand","Segoe Print","Marker Felt",cursive}
+.front h3{font-size:clamp(2rem,7vw,3.6rem);margin:0;transform:rotate(-3deg);color:#1d3f8f}
+.front p{color:#b3261e;font-size:1.2rem;margin:.6rem 0}
+.front svg{width:min(90%,520px);height:auto}
+.back{transform:rotateY(180deg);background:#23272c radial-gradient(#3a4047 1px,transparent 1px);background-size:14px 14px;border-color:#5a4632;padding:1.2rem .8rem;position:relative}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.4rem 1rem;position:relative}
+.pin{margin:0;background:#f4f1e8;color:#222;padding:8px 8px 6px;transform:rotate(var(--r));box-shadow:0 6px 14px #0008;position:relative;align-self:start}
+.pin::before{content:"";position:absolute;top:-8px;left:50%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#a80f0f);box-shadow:0 3px 4px #0007;z-index:2}
+.pin img{display:block;width:100%;height:120px;object-fit:contain;background:#fff;cursor:zoom-in}
+.pin figcaption{font-family:"Bradley Hand","Segoe Print","Marker Felt",cursive;font-size:.85rem;padding-top:5px;line-height:1.2}
+.pin b{position:absolute;right:-6px;top:72px;background:#ffe45c;padding:1px 7px;transform:rotate(8deg);font-family:"Marker Felt",cursive;font-size:.85rem;box-shadow:0 2px 4px #0006}
+.string{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.pins .pin{z-index:0}
+.board.on .flip{transform:rotateY(180deg)}
+@media (hover:hover){.board:hover .flip{transform:rotateY(180deg)}}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}}
+#big{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
+#big img{max-width:94vw;max-height:92vh;background:#fff}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Home</a><details><summary>Projects &#9662;</summary><ul><li><a href="strangebot.html">StrangeBot</a></li></ul></details><details><summary>3D Prints &#9662;</summary><ul><li><a href="nunchucks.html">Pool noodle nunchucks</a></li><li><a href="sr71.html">SR-71 kit (in progress)</a></li></ul></details></nav>
+<div class="container">
+<header>
+<div class="badge">3D Prints &bull; Work in progress</div>
+<h1>SR-71 Blackbird, 1:50</h1>
+<p class="subtitle">A snap-together kit with working landing gear. The real one did Mach 3. Mine is still working on standing up.</p>
+</header>
+<section>
+<h2>The brief</h2>
+<div class="card">
+<p>A multi-part, multi-colour SR-71 Blackbird I can print on an Anycubic Kobra S1 and snap together: hinged canopy, landing gear that actually deploys and stows, gear doors that open and close, and no bought hardware. Designed in Blender, with Claude doing much of the driving and me printing, breaking and reporting back.</p><p><strong>Status: incomplete.</strong> The airframe is sorted on screen; the gear and doors are still earning their place on the test bench.</p>
+</div>
+</section>
+<section>
+<h2>Adding the landing gear</h2>
+<div class="card">
+<p>First plan: three slider switches, one per gear unit. It looked clever until it met the airframe. The mechanism didn't fit and the bays punched through the wings, which on a reconnaissance aircraft is considered poor form.</p><figure style="margin:1rem 0"><img class="shot" src="sr71-first-gear.jpg" alt="Render: the early main gear, wheels down" style="max-width:100%;height:auto"><figcaption style="opacity:.75;font-size:.9rem">Render: the early main gear, wheels down</figcaption></figure><p>So the sliders went. In their place:</p><ul class="highlights">
+<li>A ribbed pivot bar in each bay, so the strut clicks into position and stays there</li>
+<li>A Lego-style C-clip on top of the strut to grab that bar</li>
+<li>Bays in the wing root and nacelle area, with nothing breaking through the skin</li>
+<li>A nose gear with twin wheels that folds forward</li>
+</ul><figure style="margin:1rem 0"><img class="shot" src="sr71-bays.jpg" alt="Render: main gear bays seen from underneath" style="max-width:100%;height:auto"><figcaption style="opacity:.75;font-size:.9rem">Render: main gear bays seen from underneath</figcaption></figure><figure style="margin:1rem 0"><img class="shot" src="sr71-doors-open.jpg" alt="Render: bay doors open, gear stowed" style="max-width:100%;height:auto"><figcaption style="opacity:.75;font-size:.9rem">Render: bay doors open, gear stowed</figcaption></figure><figure style="margin:1rem 0"><img class="shot" src="sr71-deployed.jpg" alt="Render: gear deployed" style="max-width:100%;height:auto"><figcaption style="opacity:.75;font-size:.9rem">Render: gear deployed</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Re-engineering it</h2>
+<div class="card">
+<p>At 1:72 the struts were too fiddly to carry the model, and the main gear clasp poked out of the bottom of the wing. Not acceptable. The redesign:</p><ul class="highlights">
+<li><strong>Bigger:</strong> 1:72 became 1:50, about 655 &times; 333 &times; 98 mm, printed in four main pieces</li>
+<li><strong>Chunkier where it matters:</strong> struts and yoke arms are fatter than scale, because PLA does not respect scale</li>
+<li><strong>Gear first, bays second:</strong> previously I cut the bays and then tried to make gear fit them. Backwards, and expensive</li>
+<li><strong>Test coupons:</strong> prove each hinge and clip on a small print before committing the airframe</li>
+<li><strong>Real pins:</strong> offcuts of 1.75 mm filament make surprisingly good hinge pins</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>The struggles</h2>
+<div class="card">
+<ul class="highlights">
+<li>Hinges printed on end were a complete fail: the supports fused and would not come off</li>
+<li>Wheels that only went onto the axle with worrying force, and axles that would not stay on the build plate</li>
+<li>An axle raft that broke, and a clasp that was too big and poked through its own door</li>
+<li>Gear that swung straight past where it was meant to stop</li>
+<li>Doors that jammed because the hinge-side corner swung into the bay wall, after the software check had cheerfully skipped that exact strip</li>
+<li>Snap sockets in thick frames that could not flex, and thin slits that fused shut</li>
+<li>A long-and-short pin hinge where the pin just flopped about</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>The scarring, or: when the AI swore it was fine</h2>
+<div class="card">
+<p>The worst fight of the project wasn't with PLA. It was with Claude. My wing tips, nacelle edges and trailing edges came out ragged and covered in shards, and it insisted, repeatedly, that the model was correct.</p>
+<p>Its evidence was numbers: closed mesh, no open edges, checks passed. Its mistake was never actually looking. A surface can be mathematically watertight and still look like it lost an argument with a cheese grater.</p>
+<ul class="highlights">
+<li>An earlier "clean-up" pass removed some knife-edge slivers along the nacelles and called it done</li>
+<li>The next version still arrived with shredded edges, plus four oddly shaped gear bays nobody had asked for</li>
+<li>Some of the damage traced back to an over-simplified copy of the mesh that later parts were built from</li>
+<li>That version was scrapped and I restarted from a clean base</li>
+<li>New rule: a screenshot you can see beats a pass mark you can't</li>
+</ul>
+<p>It was a proper AI failure: confident, detailed and wrong. Worth knowing before you trust one with anything you care about.</p>
+</div>
+</section>
+<section>
+<h2>The planning board</h2>
+<div class="board" tabindex="0" role="button" aria-label="Flip the planning board">
+<div class="flip">
+<div class="face front"><h3>Project planning</h3><svg viewBox="0 0 520 170" fill="none" stroke="#1d3f8f" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 90 L150 82 L300 40 L320 80 L400 76 L440 50 L455 78 L500 82 L455 90 L440 118 L400 94 L320 92 L300 130 L150 96 Z"/><path d="M60 140 q80 14 170 4" stroke="#b3261e"/><path d="M360 135 l40 -18 m-14 -2 l14 2 -6 13" stroke="#b3261e"/><text x="330" y="160" fill="#b3261e" stroke="none" font-size="20">gear goes here (ha)</text></svg><p>Step 1: print it. Step 2: it works first time. Step 3: retire.</p><p style="color:#444;font-size:1rem">hover or tap to see what actually happened</p></div>
+<div class="face back"><div class="pins">
+<figure class="pin" style="--r:2deg"><b>Plan A</b><img src="sr71-board-01.jpg" alt="Side section: doors, strut and pivot clasp"><figcaption>1. Side section: doors, strut and pivot clasp</figcaption></figure>
+<figure class="pin" style="--r:-1deg"><img src="sr71-board-02.jpg" alt="Bay outline from below, with hinge nubs"><figcaption>2. Bay outline from below, with hinge nubs</figcaption></figure>
+<figure class="pin" style="--r:3deg"><img src="sr71-board-03.jpg" alt="How a door sits in its pocket"><figcaption>3. How a door sits in its pocket</figcaption></figure>
+<figure class="pin" style="--r:-2deg"><b>Printed</b><img src="sr71-board-04.jpg" alt="Doors printed and closed"><figcaption>4. Doors printed and closed</figcaption></figure>
+<figure class="pin" style="--r:-3deg"><img src="sr71-board-05.jpg" alt="The strut in its bay"><figcaption>5. The strut in its bay</figcaption></figure>
+<figure class="pin" style="--r:2deg"><b>Click!</b><img src="sr71-board-06.jpg" alt="Ribbed pivot bar in a C-clip"><figcaption>6. Ribbed pivot bar in a C-clip</figcaption></figure>
+<figure class="pin" style="--r:-1deg"><img src="sr71-board-07.jpg" alt="Squircle clasp: fill the ceiling, use the full bay height"><figcaption>7. Squircle clasp: fill the ceiling, use the full bay height</figcaption></figure>
+<figure class="pin" style="--r:3deg"><b>Here</b><img src="sr71-board-08.jpg" alt="Where the fingernail slot goes"><figcaption>8. Where the fingernail slot goes</figcaption></figure>
+<figure class="pin" style="--r:-2deg"><img src="sr71-board-09.jpg" alt="Hinge loops, braced"><figcaption>9. Hinge loops, braced</figcaption></figure>
+<figure class="pin" style="--r:-3deg"><b>Latest</b><img src="sr71-board-10.jpg" alt="Sprung door with its own little pins"><figcaption>10. Sprung door with its own little pins</figcaption></figure>
+</div><svg class="string" aria-hidden="true"></svg></div>
+</div>
+</div>
+</section>
+<div id="big"><img alt=""></div>
+<script>
+(function(){
+var b=document.querySelector('.board'),big=document.getElementById('big'),s=b.querySelector('.string');
+function flip(){b.classList.toggle('on')}
+b.addEventListener('click',function(e){if(e.target.tagName==='IMG'){big.firstChild.src=e.target.src;big.style.display='flex';return}flip()});
+b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+big.addEventListener('click',function(){big.style.display='none'});
+function string(){var p=[].map.call(b.querySelectorAll('.pin'),function(f){return (f.offsetLeft+f.offsetWidth/2)+','+f.offsetTop});var g=b.querySelector('.pins');
+s.innerHTML='<polyline transform="translate('+g.offsetLeft+' '+g.offsetTop+')" points="'+p.join(' ')+'" fill="none" stroke="#d81f1f" stroke-width="2" opacity=".85"/>'}
+addEventListener('load',string);addEventListener('resize',string);
+})();
+</script>
+<section>
+<h2>Progress so far</h2>
+<div class="card">
+<ul class="highlights">
+<li>Airframe scaled to 1:50 and divided into four printable pieces</li>
+<li>Hinge and wheel fits narrowed down by printing and testing</li>
+<li>Main gear coupon taken through many runs: hard stops, door ledges, relief grooves</li>
+<li>Latest idea: doors with sprung tabs carrying small flat-tipped pins</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>Still to do</h2>
+<div class="card">
+<ul class="highlights">
+<li>Settle the sprung door design</li>
+<li>Nose gear to the same standard as the main gear</li>
+<li>Fit the bays into the airframe, then the details and print plan</li>
+<li>Assemble it, stand it up and see what falls off</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>Credit</h2>
+<div class="card">
+<p>The airframe is based on <a href="https://www.thingiverse.com/thing:5508640">Sr-71 Blackbird by USSIowa</a> on Thingiverse, licensed CC BY. I've modified it: rescaled, cut into pieces, and added gear bays, doors and gear. The clever aeroplane shape is theirs (and Lockheed's).</p>
+</div>
+</section>
+<footer>Simon Barrett &bull; Auckland, NZ</footer>
+</div>
+<script src="fx.js"></script>
+</body>
+</html>
